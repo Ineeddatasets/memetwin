@@ -1,0 +1,20 @@
+{
+  "name": "memetwin-ad",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "audio": "node scripts/make-audio.mjs",
+    "studio": "remotion studio src/index.jsx",
+    "render": "remotion render src/index.jsx MemeTwinAd out/memetwin-ad-9x16.mp4 --codec=h264 --crf=16",
+    "render:wide": "remotion render src/index.jsx MemeTwinAdWide out/memetwin-ad-16x9.mp4 --codec=h264 --crf=16",
+    "still": "remotion still src/index.jsx MemeTwinAd out/frame.png"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@remotion/cli": "^4.0.535",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.535"
+  }
+}

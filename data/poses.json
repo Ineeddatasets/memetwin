@@ -1,0 +1,19 @@
+{
+  "_readme": "Pose prompts. 'category' must match a key in memes.json so the app can pick a meme twin. 4 are drawn at random per strip (one per category).",
+  "poses": [
+    { "text": "Shocked face!",        "emoji": "😱", "category": "shocked" },
+    { "text": "Praying hands",        "emoji": "🙏", "category": "praying" },
+    { "text": "Tongue out",           "emoji": "😛", "category": "tongue" },
+    { "text": "Side-eye",             "emoji": "👀", "category": "side-eye" },
+    { "text": "Deep thinker",         "emoji": "🤔", "category": "thinking" },
+    { "text": "Hands on head",        "emoji": "🙀", "category": "panic" },
+    { "text": "Karate chop",          "emoji": "🥋", "category": "karate" },
+    { "text": "Group hug",            "emoji": "🤗", "category": "hug" },
+    { "text": "Raise a toast",        "emoji": "🥂", "category": "celebrate" },
+    { "text": "Point at the camera",  "emoji": "👉", "category": "pointing" },
+    { "text": "Fake crying",          "emoji": "😭", "category": "crying" },
+    { "text": "Big facepalm",         "emoji": "🤦", "category": "facepalm" },
+    { "text": "Too cool",             "emoji": "😎", "category": "cool" },
+    { "text": "Laugh like a villain", "emoji": "😂", "category": "laughing" }
+  ]
+}

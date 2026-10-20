@@ -1,0 +1,906 @@
+{
+  "_readme": "MemeTwin meme library. Edit freely: add/remove memes or move them between categories. 'keywords' on a category also auto-sorts memes pulled live from the Imgflip API into that category. Image URLs can be any public image; they are proxied through /api/img so PNG export works. Optional 'people' is how many people the meme has to copy (default 1); add \"crowd\": true when any group that size or bigger works. MemeTwin prefers memes that fit the group size. Optional 'roles' on multi-character memes become role cards (who plays who) in the camera.",
+  "categories": {
+    "shocked": {
+      "label": "Shocked",
+      "keywords": [
+        "surprised",
+        "shock",
+        "pikachu",
+        "omg",
+        "unsettled"
+      ]
+    },
+    "praying": {
+      "label": "Praying",
+      "keywords": [
+        "pray",
+        "praise",
+        "worship",
+        "please",
+        "begging"
+      ]
+    },
+    "tongue": {
+      "label": "Tongue out",
+      "keywords": [
+        "tongue",
+        "lick",
+        "blep"
+      ]
+    },
+    "side-eye": {
+      "label": "Side-eye",
+      "keywords": [
+        "side eye",
+        "side-eye",
+        "monkey puppet",
+        "suspicious",
+        "chloe",
+        "looking"
+      ]
+    },
+    "thinking": {
+      "label": "Thinking",
+      "keywords": [
+        "think",
+        "roll safe",
+        "brain",
+        "conspiracy",
+        "calculating",
+        "skeptical",
+        "fry"
+      ]
+    },
+    "panic": {
+      "label": "Panic",
+      "keywords": [
+        "panic",
+        "panik",
+        "this is fine",
+        "scared",
+        "fire",
+        "pain"
+      ]
+    },
+    "karate": {
+      "label": "Karate",
+      "keywords": [
+        "karate",
+        "kung fu",
+        "ninja",
+        "fight",
+        "battle"
+      ]
+    },
+    "hug": {
+      "label": "Hug",
+      "keywords": [
+        "hug",
+        "handshake",
+        "feel bro"
+      ]
+    },
+    "celebrate": {
+      "label": "Celebrate",
+      "keywords": [
+        "cheers",
+        "celebrat",
+        "party",
+        "success",
+        "cinema",
+        "oprah"
+      ]
+    },
+    "pointing": {
+      "label": "Pointing",
+      "keywords": [
+        "pointing",
+        "spiderman",
+        "uncle sam",
+        "yelling"
+      ]
+    },
+    "crying": {
+      "label": "Crying",
+      "keywords": [
+        "cry",
+        "sad",
+        "tears"
+      ]
+    },
+    "facepalm": {
+      "label": "Facepalm",
+      "keywords": [
+        "facepalm",
+        "face palm"
+      ]
+    },
+    "cool": {
+      "label": "Cool",
+      "keywords": [
+        "cool",
+        "deal with it",
+        "thumbs up",
+        "approves",
+        "not bad"
+      ]
+    },
+    "laughing": {
+      "label": "Laughing",
+      "keywords": [
+        "laugh",
+        "hilarious",
+        "lol"
+      ]
+    }
+  },
+  "memes": [
+    {
+      "name": "Surprised Pikachu",
+      "url": "https://i.imgflip.com/2kbn1e.jpg",
+      "category": "shocked",
+      "people": 1
+    },
+    {
+      "name": "Unsettled Tom",
+      "url": "https://i.imgflip.com/2wifvo.jpg",
+      "category": "shocked",
+      "people": 1
+    },
+    {
+      "name": "Surprised Koala",
+      "url": "https://i.imgflip.com/ljk.jpg",
+      "category": "shocked",
+      "people": 2,
+      "roles": [
+        "the shocked koala",
+        "the zookeeper"
+      ]
+    },
+    {
+      "name": "Surprised Patrick",
+      "url": "https://i.imgflip.com/ca3z3.jpg",
+      "category": "shocked",
+      "people": 1
+    },
+    {
+      "name": "Blankie the Shocked Dog",
+      "url": "https://i.imgflip.com/5ni1a.jpg",
+      "category": "shocked",
+      "people": 1
+    },
+    {
+      "name": "Surprised Baby Yoda",
+      "url": "https://i.imgflip.com/3iulgu.jpg",
+      "category": "shocked",
+      "people": 1
+    },
+    {
+      "name": "Scared Cat",
+      "url": "https://i.imgflip.com/2hgfw.jpg",
+      "category": "shocked",
+      "people": 1
+    },
+    {
+      "name": "Scooby Doo Mask Reveal",
+      "url": "https://i.imgflip.com/2eeunw.jpg",
+      "category": "shocked",
+      "people": 2,
+      "roles": [
+        "Fred pulling the mask",
+        "the unmasked villain"
+      ]
+    },
+    {
+      "name": "Praying Patrick",
+      "url": "https://i.imgflip.com/39n4dj.jpg",
+      "category": "praying",
+      "people": 1
+    },
+    {
+      "name": "Ricky Bobby Praying",
+      "url": "https://i.imgflip.com/dm0na.jpg",
+      "category": "praying",
+      "people": 1
+    },
+    {
+      "name": "Praying Cat",
+      "url": "https://i.imgflip.com/5ditf.jpg",
+      "category": "praying",
+      "people": 1
+    },
+    {
+      "name": "Baby Praying",
+      "url": "https://i.imgflip.com/btbok.jpg",
+      "category": "praying",
+      "people": 1
+    },
+    {
+      "name": "People Worshipping The Cat",
+      "url": "https://i.imgflip.com/52vzs7.png",
+      "category": "praying",
+      "people": 3,
+      "crowd": true,
+      "roles": [
+        "the cat on the throne",
+        "a devoted worshipper",
+        "another worshipper"
+      ]
+    },
+    {
+      "name": "Praise Squirrel",
+      "url": "https://i.imgflip.com/axvc7.jpg",
+      "category": "praying",
+      "people": 1
+    },
+    {
+      "name": "Praying to the Server Gods",
+      "url": "https://i.imgflip.com/wbjpn.jpg",
+      "category": "praying",
+      "people": 1
+    },
+    {
+      "name": "Mr. Incredible Tongue",
+      "url": "https://i.imgflip.com/4jzkg9.png",
+      "category": "tongue",
+      "people": 1
+    },
+    {
+      "name": "SpongeBob Licking",
+      "url": "https://i.imgflip.com/39w0jn.png",
+      "category": "tongue",
+      "people": 1
+    },
+    {
+      "name": "Dog Tongue",
+      "url": "https://i.imgflip.com/37a4t6.jpg",
+      "category": "tongue",
+      "people": 1
+    },
+    {
+      "name": "Doge Tongue",
+      "url": "https://i.imgflip.com/37v9ur.jpg",
+      "category": "tongue",
+      "people": 1
+    },
+    {
+      "name": "Minion Tongue Out",
+      "url": "https://i.imgflip.com/1houfp.jpg",
+      "category": "tongue",
+      "people": 1
+    },
+    {
+      "name": "Crazy Tom (Tom and Jerry)",
+      "url": "https://i.imgflip.com/57nvct.png",
+      "category": "tongue",
+      "people": 1
+    },
+    {
+      "name": "Three-headed Dragon",
+      "url": "https://i.imgflip.com/33e92f.jpg",
+      "category": "tongue",
+      "people": 3,
+      "roles": [
+        "the serious head",
+        "the other serious head",
+        "the derpy head with its tongue out"
+      ]
+    },
+    {
+      "name": "Side Eyeing Chloe",
+      "url": "https://i.imgflip.com/7h6g4.jpg",
+      "category": "side-eye",
+      "people": 2,
+      "roles": [
+        "Chloe",
+        "her oblivious sister"
+      ]
+    },
+    {
+      "name": "Monkey Puppet",
+      "url": "https://i.imgflip.com/2gnnjh.jpg",
+      "category": "side-eye",
+      "people": 1
+    },
+    {
+      "name": "Bombastic Side Eye",
+      "url": "https://i.imgflip.com/7h5jh9.jpg",
+      "category": "side-eye",
+      "people": 1
+    },
+    {
+      "name": "Side Eye Capybara",
+      "url": "https://i.imgflip.com/18keex.jpg",
+      "category": "side-eye",
+      "people": 1
+    },
+    {
+      "name": "Suspicious Dog",
+      "url": "https://i.imgflip.com/707bul.png",
+      "category": "side-eye",
+      "people": 1
+    },
+    {
+      "name": "Michael Jordan Looking",
+      "url": "https://i.imgflip.com/3yd3at.jpg",
+      "category": "side-eye",
+      "people": 2,
+      "roles": [
+        "Michael Jordan",
+        "the one being stared at"
+      ]
+    },
+    {
+      "name": "Side Eye Teddy",
+      "url": "https://i.imgflip.com/2zo1ki.jpg",
+      "category": "side-eye",
+      "people": 1
+    },
+    {
+      "name": "Distracted Boyfriend",
+      "url": "https://i.imgflip.com/1ur9b0.jpg",
+      "category": "side-eye",
+      "people": 3,
+      "roles": [
+        "the distracted boyfriend",
+        "the unimpressed girlfriend",
+        "the one walking by"
+      ]
+    },
+    {
+      "name": "Roll Safe Think About It",
+      "url": "https://i.imgflip.com/1h7in3.jpg",
+      "category": "thinking",
+      "people": 1
+    },
+    {
+      "name": "Math Lady (Calculating)",
+      "url": "https://i.imgflip.com/1j9mml.jpg",
+      "category": "thinking",
+      "people": 1
+    },
+    {
+      "name": "Charlie Conspiracy",
+      "url": "https://i.imgflip.com/1itoun.jpg",
+      "category": "thinking",
+      "people": 1
+    },
+    {
+      "name": "Futurama Fry",
+      "url": "https://i.imgflip.com/1bgw.jpg",
+      "category": "thinking",
+      "people": 1
+    },
+    {
+      "name": "Deep Thoughts",
+      "url": "https://i.imgflip.com/h62sv.jpg",
+      "category": "thinking",
+      "people": 1
+    },
+    {
+      "name": "Expanding Brain",
+      "url": "https://i.imgflip.com/1jwhww.jpg",
+      "category": "thinking",
+      "people": 1
+    },
+    {
+      "name": "Third World Skeptical Kid",
+      "url": "https://i.imgflip.com/265k.jpg",
+      "category": "thinking",
+      "people": 1
+    },
+    {
+      "name": "Panik Kalm Panik",
+      "url": "https://i.imgflip.com/3qqcim.png",
+      "category": "panic",
+      "people": 1
+    },
+    {
+      "name": "SpongeBob Panic Inside",
+      "url": "https://i.imgflip.com/2a2eel.jpg",
+      "category": "panic",
+      "people": 1
+    },
+    {
+      "name": "This Is Fine",
+      "url": "https://i.imgflip.com/wxica.jpg",
+      "category": "panic",
+      "people": 1
+    },
+    {
+      "name": "SpongeBob Fire",
+      "url": "https://i.imgflip.com/1jdj7f.jpg",
+      "category": "panic",
+      "people": 1
+    },
+    {
+      "name": "Everybody Stay Calm",
+      "url": "https://i.imgflip.com/3k6ja6.png",
+      "category": "panic",
+      "people": 3,
+      "crowd": true
+    },
+    {
+      "name": "Puss in Boots Scared",
+      "url": "https://i.imgflip.com/76t9e0.jpg",
+      "category": "panic",
+      "people": 1
+    },
+    {
+      "name": "Hide the Pain Harold",
+      "url": "https://i.imgflip.com/gk5el.jpg",
+      "category": "panic",
+      "people": 1
+    },
+    {
+      "name": "Mother Ignoring Kid Drowning In A Pool",
+      "url": "https://i.imgflip.com/46hhvr.jpg",
+      "category": "panic",
+      "people": 4,
+      "crowd": true,
+      "roles": [
+        "the distracted mom",
+        "the favourite kid",
+        "the kid in the pool",
+        "the skeleton at the bottom"
+      ]
+    },
+    {
+      "name": "Karate Kyle",
+      "url": "https://i.imgflip.com/1bi1.jpg",
+      "category": "karate",
+      "people": 1
+    },
+    {
+      "name": "Karate Kid",
+      "url": "https://i.imgflip.com/za2ze.jpg",
+      "category": "karate",
+      "people": 2,
+      "roles": [
+        "Daniel-san",
+        "Mr. Miyagi"
+      ]
+    },
+    {
+      "name": "Kung Fu Po",
+      "url": "https://i.imgflip.com/1a1tjm.jpg",
+      "category": "karate",
+      "people": 1
+    },
+    {
+      "name": "I Know Kung Fu",
+      "url": "https://i.imgflip.com/f1tt0.jpg",
+      "category": "karate",
+      "people": 1
+    },
+    {
+      "name": "Karate Cat",
+      "url": "https://i.imgflip.com/4m9hn9.png",
+      "category": "karate",
+      "people": 1
+    },
+    {
+      "name": "Our Battle Will Be Legendary",
+      "url": "https://i.imgflip.com/30ogqt.jpg",
+      "category": "karate",
+      "people": 2,
+      "roles": [
+        "Po",
+        "the villain"
+      ]
+    },
+    {
+      "name": "Wise Kung Fu Master",
+      "url": "https://i.imgflip.com/66soe.jpg",
+      "category": "karate",
+      "people": 1
+    },
+    {
+      "name": "Batman Slapping Robin",
+      "url": "https://i.imgflip.com/9ehk.jpg",
+      "category": "karate",
+      "people": 2,
+      "roles": [
+        "Batman",
+        "Robin"
+      ]
+    },
+    {
+      "name": "I Know That Feel Bro",
+      "url": "https://i.imgflip.com/39a10.jpg",
+      "category": "hug",
+      "people": 2,
+      "roles": [
+        "the sad one",
+        "the comforting hugger"
+      ]
+    },
+    {
+      "name": "Epic Handshake",
+      "url": "https://i.imgflip.com/28j0te.jpg",
+      "category": "hug",
+      "people": 2,
+      "roles": [
+        "the left arm",
+        "the right arm"
+      ]
+    },
+    {
+      "name": "Kermit Hugging Phone",
+      "url": "https://i.imgflip.com/2btqvu.jpg",
+      "category": "hug",
+      "people": 2,
+      "roles": [
+        "Kermit",
+        "the phone"
+      ]
+    },
+    {
+      "name": "Kitten Hug",
+      "url": "https://i.imgflip.com/muv28.jpg",
+      "category": "hug",
+      "people": 2,
+      "roles": [
+        "the big hugger",
+        "the little one being hugged"
+      ]
+    },
+    {
+      "name": "Hug Meme",
+      "url": "https://i.imgflip.com/1y5np8.jpg",
+      "category": "hug",
+      "people": 2,
+      "roles": [
+        "the hugger",
+        "the one getting hugged"
+      ]
+    },
+    {
+      "name": "NASA Employees Hugging",
+      "url": "https://i.imgflip.com/4v68de.jpg",
+      "category": "hug",
+      "people": 3,
+      "crowd": true,
+      "roles": [
+        "the happy hugger",
+        "the relieved hugger",
+        "the one clapping nearby"
+      ]
+    },
+    {
+      "name": "Wholesome Protector",
+      "url": "https://i.imgflip.com/39yd21.jpg",
+      "category": "hug",
+      "people": 2,
+      "roles": [
+        "the protector",
+        "the one being protected"
+      ]
+    },
+    {
+      "name": "Soldier Protecting Sleeping Child",
+      "url": "https://i.imgflip.com/2tzo2k.jpg",
+      "category": "hug",
+      "people": 2,
+      "roles": [
+        "the soldier on guard",
+        "the sleeping child"
+      ]
+    },
+    {
+      "name": "Leonardo DiCaprio Cheers",
+      "url": "https://i.imgflip.com/39t1o.jpg",
+      "category": "celebrate",
+      "people": 1
+    },
+    {
+      "name": "Tony Stark Success",
+      "url": "https://i.imgflip.com/30zvo.jpg",
+      "category": "celebrate",
+      "people": 1
+    },
+    {
+      "name": "Wolf Party",
+      "url": "https://i.imgflip.com/m9cij.jpg",
+      "category": "celebrate",
+      "people": 3,
+      "crowd": true
+    },
+    {
+      "name": "Otter Celebration",
+      "url": "https://i.imgflip.com/h6b39.jpg",
+      "category": "celebrate",
+      "people": 1
+    },
+    {
+      "name": "Cheering Minions",
+      "url": "https://i.imgflip.com/e4pv8.jpg",
+      "category": "celebrate",
+      "people": 3,
+      "crowd": true,
+      "roles": [
+        "the loudest cheerer",
+        "the arms-up minion",
+        "the background minion"
+      ]
+    },
+    {
+      "name": "Absolute Cinema",
+      "url": "https://i.imgflip.com/8d317n.png",
+      "category": "celebrate",
+      "people": 2,
+      "roles": [
+        "the director",
+        "the audience in awe"
+      ]
+    },
+    {
+      "name": "Oprah You Get A",
+      "url": "https://i.imgflip.com/gtj5t.jpg",
+      "category": "celebrate",
+      "people": 2,
+      "crowd": true
+    },
+    {
+      "name": "Say The Line Bart",
+      "url": "https://i.imgflip.com/176h0h.jpg",
+      "category": "celebrate",
+      "people": 4,
+      "crowd": true,
+      "roles": [
+        "Bart about to say the line",
+        "the cheering family",
+        "the hyped dad",
+        "the excited sister"
+      ]
+    },
+    {
+      "name": "Spider-Man Pointing at Spider-Man",
+      "url": "https://i.imgflip.com/1tkjq9.jpg",
+      "category": "pointing",
+      "people": 2,
+      "roles": [
+        "Spider-Man on the left",
+        "Spider-Man on the right"
+      ]
+    },
+    {
+      "name": "3 Spider-Man Pointing",
+      "url": "https://i.imgflip.com/3igo27.png",
+      "category": "pointing",
+      "people": 3,
+      "roles": [
+        "Spider-Man one",
+        "Spider-Man two",
+        "Spider-Man three"
+      ]
+    },
+    {
+      "name": "Uncle Sam",
+      "url": "https://i.imgflip.com/1x6f.jpg",
+      "category": "pointing",
+      "people": 1
+    },
+    {
+      "name": "Woman Yelling At Cat",
+      "url": "https://i.imgflip.com/345v97.jpg",
+      "category": "pointing",
+      "people": 3,
+      "roles": [
+        "the yelling woman",
+        "the friend holding her back",
+        "the confused cat"
+      ]
+    },
+    {
+      "name": "Pointing Mirror Guy",
+      "url": "https://i.imgflip.com/1otri4.jpg",
+      "category": "pointing",
+      "people": 1
+    },
+    {
+      "name": "Always Has Been",
+      "url": "https://i.imgflip.com/46e43q.png",
+      "category": "pointing",
+      "people": 2,
+      "roles": [
+        "the astronaut with the realisation",
+        "the one behind him"
+      ]
+    },
+    {
+      "name": "X, X Everywhere",
+      "url": "https://i.imgflip.com/1ihzfe.jpg",
+      "category": "pointing",
+      "people": 2,
+      "roles": [
+        "Buzz pointing at the horizon",
+        "the worried Woody"
+      ]
+    },
+    {
+      "name": "American Chopper Argument",
+      "url": "https://i.imgflip.com/2896ro.jpg",
+      "category": "pointing",
+      "people": 2,
+      "roles": [
+        "the angry dad",
+        "the son yelling back"
+      ]
+    },
+    {
+      "name": "Boardroom Meeting Suggestion",
+      "url": "https://i.imgflip.com/m78d.jpg",
+      "category": "pointing",
+      "people": 4,
+      "crowd": true,
+      "roles": [
+        "the boss",
+        "the first suggestion",
+        "the second suggestion",
+        "the one thrown out the window"
+      ]
+    },
+    {
+      "name": "Peter Parker Cry",
+      "url": "https://i.imgflip.com/15hg.jpg",
+      "category": "crying",
+      "people": 1
+    },
+    {
+      "name": "Crying Cat",
+      "url": "https://i.imgflip.com/p0a19.jpg",
+      "category": "crying",
+      "people": 1
+    },
+    {
+      "name": "Sad Pablo Escobar",
+      "url": "https://i.imgflip.com/1c1uej.jpg",
+      "category": "crying",
+      "people": 1
+    },
+    {
+      "name": "Hiding Crying Behind A Mask",
+      "url": "https://i.imgflip.com/1nhqil.jpg",
+      "category": "crying",
+      "people": 1
+    },
+    {
+      "name": "Crying Boy on a Bench",
+      "url": "https://i.imgflip.com/bebt0.jpg",
+      "category": "crying",
+      "people": 1
+    },
+    {
+      "name": "Finding Neverland",
+      "url": "https://i.imgflip.com/3pnmg.jpg",
+      "category": "crying",
+      "people": 1
+    },
+    {
+      "name": "Two Guys On A Bus",
+      "url": "https://i.imgflip.com/5v6gwj.jpg",
+      "category": "crying",
+      "people": 2,
+      "roles": [
+        "the sad one by the rock wall",
+        "the happy one with the view"
+      ]
+    },
+    {
+      "name": "Captain Picard Facepalm",
+      "url": "https://i.imgflip.com/wczz.jpg",
+      "category": "facepalm",
+      "people": 1
+    },
+    {
+      "name": "Facepalm Bear",
+      "url": "https://i.imgflip.com/we2r.jpg",
+      "category": "facepalm",
+      "people": 1
+    },
+    {
+      "name": "Double Facepalm",
+      "url": "https://i.imgflip.com/2hcqn.jpg",
+      "category": "facepalm",
+      "people": 2
+    },
+    {
+      "name": "Yoda Facepalm",
+      "url": "https://i.imgflip.com/hyuvu.jpg",
+      "category": "facepalm",
+      "people": 1
+    },
+    {
+      "name": "Computer Guy Facepalm",
+      "url": "https://i.imgflip.com/cdl6.jpg",
+      "category": "facepalm",
+      "people": 1
+    },
+    {
+      "name": "Thumbs Up Rambo",
+      "url": "https://i.imgflip.com/bf0z4.jpg",
+      "category": "cool",
+      "people": 1
+    },
+    {
+      "name": "Cool Cat Stroll",
+      "url": "https://i.imgflip.com/24uu.jpg",
+      "category": "cool",
+      "people": 1
+    },
+    {
+      "name": "Deal With It",
+      "url": "https://i.imgflip.com/77ogp.jpg",
+      "category": "cool",
+      "people": 1
+    },
+    {
+      "name": "Not Bad",
+      "url": "https://i.imgflip.com/666f1.jpg",
+      "category": "cool",
+      "people": 1
+    },
+    {
+      "name": "Buddy Christ",
+      "url": "https://i.imgflip.com/dnn.jpg",
+      "category": "cool",
+      "people": 1
+    },
+    {
+      "name": "Chuck Norris Approves",
+      "url": "https://i.imgflip.com/566w.jpg",
+      "category": "cool",
+      "people": 1
+    },
+    {
+      "name": "Laughing Leo",
+      "url": "https://i.imgflip.com/4acd7j.png",
+      "category": "laughing",
+      "people": 1
+    },
+    {
+      "name": "Laughing Men In Suits",
+      "url": "https://i.imgflip.com/jrj7.jpg",
+      "category": "laughing",
+      "people": 4,
+      "crowd": true,
+      "roles": [
+        "the loudest laugher",
+        "the head-thrown-back laugher",
+        "the polite chuckler"
+      ]
+    },
+    {
+      "name": "Tom Cruise Laugh",
+      "url": "https://i.imgflip.com/1a55a.jpg",
+      "category": "laughing",
+      "people": 1
+    },
+    {
+      "name": "Laughing Wolf",
+      "url": "https://i.imgflip.com/47fb8x.jpg",
+      "category": "laughing",
+      "people": 1
+    },
+    {
+      "name": "Goodfellas Laugh",
+      "url": "https://i.imgflip.com/do61c.jpg",
+      "category": "laughing",
+      "people": 1
+    },
+    {
+      "name": "Laughing Villains",
+      "url": "https://i.imgflip.com/opee.jpg",
+      "category": "laughing",
+      "people": 3,
+      "crowd": true,
+      "roles": [
+        "the evil mastermind",
+        "the sidekick",
+        "the henchman"
+      ]
+    }
+  ]
+}

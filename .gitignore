@@ -1,0 +1,13 @@
+node_modules/
+dist/
+server/.cache/
+public/mediapipe/
+.env
+# Rendered ad videos (re-create with npm run render in ad/)
+ad/out/
+# Personal Claude Code settings
+.claude/settings.local.json
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db

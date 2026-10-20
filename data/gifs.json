@@ -1,0 +1,26 @@
+{
+  "_readme": "Curated animated reactions to mimic, used when no GIPHY/Tenor key is set. Imgflip serves these GIF templates as short MP4 loops. 'category' should match a key in memes.json so MemeTwin can pair them with poses. Run `npm run check-memes` after editing. Optional 'people' (default 1) and 'crowd' work like in memes.json.",
+  "gifs": [
+    { "name": "Markiplier shocked", "url": "https://i.imgflip.com/6s77nk.mp4", "category": "shocked", "people": 1 },
+    { "name": "Shocked Pikachu", "url": "https://i.imgflip.com/2tyvkc.mp4", "category": "shocked", "people": 1 },
+    { "name": "Kurt Angle stare", "url": "https://i.imgflip.com/89540b.mp4", "category": "side-eye", "people": 1 },
+    { "name": "Suspicious guy", "url": "https://i.imgflip.com/a754xd.mp4", "category": "side-eye", "people": 1 },
+    { "name": "Confused monkey", "url": "https://i.imgflip.com/8gg6cb.mp4", "category": "thinking", "people": 1 },
+    { "name": "Chef Skinner reading a letter", "url": "https://i.imgflip.com/52b9vy.mp4", "category": "thinking", "people": 1 },
+    { "name": "Panic toad", "url": "https://i.imgflip.com/3lhgo5.mp4", "category": "panic", "people": 1 },
+    { "name": "Hank panic attack", "url": "https://i.imgflip.com/6dernw.mp4", "category": "panic", "people": 1 },
+    { "name": "Guy in chair panicking", "url": "https://i.imgflip.com/9sqkdv.mp4", "category": "panic", "people": 1 },
+    { "name": "Pedro Pascal crying", "url": "https://i.imgflip.com/5pzpm5.mp4", "category": "crying", "people": 1 },
+    { "name": "Vince McMahon crying", "url": "https://i.imgflip.com/84e50d.mp4", "category": "crying", "people": 1 },
+    { "name": "Kid crying", "url": "https://i.imgflip.com/4l0fd5.mp4", "category": "crying", "people": 1 },
+    { "name": "Crying duck", "url": "https://i.imgflip.com/4semfi.mp4", "category": "crying", "people": 1 },
+    { "name": "Markiplier I did it", "url": "https://i.imgflip.com/8z9bko.mp4", "category": "celebrate", "people": 1 },
+    { "name": "Fist pump celebration", "url": "https://i.imgflip.com/9p24iw.mp4", "category": "celebrate", "people": 1 },
+    { "name": "Oprah: you get a car", "url": "https://i.imgflip.com/2txtb2.mp4", "category": "celebrate", "people": 2, "crowd": true },
+    { "name": "Dancing boys", "url": "https://i.imgflip.com/3eet37.mp4", "category": "celebrate", "people": 3, "crowd": true },
+    { "name": "Vibing bears", "url": "https://i.imgflip.com/4t1paa.mp4", "category": "celebrate", "people": 2, "crowd": true },
+    { "name": "Most interesting man facepalm", "url": "https://i.imgflip.com/2tvj8j.mp4", "category": "facepalm", "people": 1 },
+    { "name": "Penguin pointing", "url": "https://i.imgflip.com/49zsg9.mp4", "category": "pointing", "people": 1 },
+    { "name": "Praying guy", "url": "https://i.imgflip.com/93bylz.mp4", "category": "praying", "people": 1 }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "_readme": "Theme packs. Each pack sets a strip color (paletteId from src/config.js PALETTE, solid or gradient), a frame (frameId from FRAMES), default header/footer, stickers, and its own pose prompts. Pose 'category' must match a key in memes.json. {year} in text is replaced with the current year.",
+  "packs": [
+    {
+      "id": "halloween", "name": "Halloween", "paletteId": "pumpkin", "frameId": "comic",
+      "header": "SPOOKY SZN", "footer": "trick or treat",
+      "stickers": ["🎃", "👻", "🦇", "🕷️", "💀", "🍬"],
+      "poses": [
+        { "text": "Saw a ghost", "emoji": "👻", "category": "shocked" },
+        { "text": "Witchy cackle", "emoji": "🧙", "category": "laughing" },
+        { "text": "Zombie point", "emoji": "🧟", "category": "pointing" },
+        { "text": "Scared stiff", "emoji": "😨", "category": "panic" },
+        { "text": "Pray for candy", "emoji": "🍬", "category": "praying" },
+        { "text": "Monster hug", "emoji": "👹", "category": "hug" },
+        { "text": "Too cool for costumes", "emoji": "🕶️", "category": "cool" }
+      ]
+    },
+    {
+      "id": "holidays", "name": "Holidays", "paletteId": "pine", "frameId": "polaroid",
+      "header": "HAPPY HOLIDAYS", "footer": "the whole family",
+      "stickers": ["🎄", "🎁", "⛄", "❄️", "🦌", "🧦"],
+      "poses": [
+        { "text": "Unwrapping shock", "emoji": "🎁", "category": "shocked" },
+        { "text": "Wishlist prayer", "emoji": "🙏", "category": "praying" },
+        { "text": "Ugly sweater pride", "emoji": "🧶", "category": "cool" },
+        { "text": "Family hug", "emoji": "🤗", "category": "hug" },
+        { "text": "Who ate the cookies?", "emoji": "🍪", "category": "side-eye" },
+        { "text": "Toast to the year", "emoji": "🥂", "category": "celebrate" },
+        { "text": "Elf-level laugh", "emoji": "🧝", "category": "laughing" }
+      ]
+    },
+    {
+      "id": "birthday", "name": "Birthday", "paletteId": "confetti", "frameId": "scrapbook",
+      "header": "BIRTHDAY CREW", "footer": "make a wish",
+      "stickers": ["🎂", "🎈", "🎉", "🥳", "🎁", "👑"],
+      "poses": [
+        { "text": "Make a wish", "emoji": "🕯️", "category": "praying" },
+        { "text": "Surprise!", "emoji": "🎉", "category": "shocked" },
+        { "text": "Cake face", "emoji": "🎂", "category": "tongue" },
+        { "text": "Birthday hug", "emoji": "🤗", "category": "hug" },
+        { "text": "Raise your glass", "emoji": "🥂", "category": "celebrate" },
+        { "text": "Too old for this", "emoji": "🤦", "category": "facepalm" },
+        { "text": "Point at the birthday star", "emoji": "👉", "category": "pointing" }
+      ]
+    },
+    {
+      "id": "graduation", "name": "Graduation", "paletteId": "cap", "frameId": "film",
+      "header": "CLASS OF {year}", "footer": "we made it",
+      "stickers": ["🎓", "📜", "🏆", "⭐", "🎉", "📚"],
+      "poses": [
+        { "text": "Big brain energy", "emoji": "🧠", "category": "thinking" },
+        { "text": "We actually made it", "emoji": "🎓", "category": "celebrate" },
+        { "text": "Exam flashback", "emoji": "📚", "category": "panic" },
+        { "text": "Point at the future", "emoji": "👉", "category": "pointing" },
+        { "text": "Graduation hug", "emoji": "🤗", "category": "hug" },
+        { "text": "Diploma flex", "emoji": "📜", "category": "cool" },
+        { "text": "Happy tears", "emoji": "🥲", "category": "crying" }
+      ]
+    },
+    {
+      "id": "valentines", "name": "Valentine's", "paletteId": "rose", "frameId": "arch",
+      "header": "BE MINE", "footer": "with love",
+      "stickers": ["💘", "💌", "🌹", "💋", "🧸", "💞"],
+      "poses": [
+        { "text": "Heart hands", "emoji": "🫶", "category": "praying" },
+        { "text": "Couple squeeze", "emoji": "🤗", "category": "hug" },
+        { "text": "Secret admirer shock", "emoji": "💌", "category": "shocked" },
+        { "text": "Single and crying", "emoji": "😭", "category": "crying" },
+        { "text": "Jealous side-eye", "emoji": "👀", "category": "side-eye" },
+        { "text": "Smooth operator", "emoji": "😎", "category": "cool" },
+        { "text": "Giggle fit", "emoji": "🤭", "category": "laughing" }
+      ]
+    },
+    {
+      "id": "summer", "name": "Summer", "paletteId": "sunset", "frameId": "polaroid",
+      "header": "SUMMER VIBES", "footer": "sun's out",
+      "stickers": ["🌴", "☀️", "🕶️", "🍉", "🌊", "🍦"],
+      "poses": [
+        { "text": "Sunglasses on", "emoji": "🕶️", "category": "cool" },
+        { "text": "Cheers to summer", "emoji": "🍹", "category": "celebrate" },
+        { "text": "Forgot the sunscreen", "emoji": "🥵", "category": "panic" },
+        { "text": "Saw a shark", "emoji": "🦈", "category": "shocked" },
+        { "text": "Point at the waves", "emoji": "🌊", "category": "pointing" },
+        { "text": "Beach laugh", "emoji": "😂", "category": "laughing" },
+        { "text": "Sandy group hug", "emoji": "🏖️", "category": "hug" }
+      ]
+    },
+    {
+      "id": "newyear", "name": "New Year's Eve", "paletteId": "midnight", "frameId": "neon",
+      "header": "HAPPY NEW YEAR", "footer": "new year, same crew",
+      "stickers": ["🎆", "🥂", "🎉", "✨", "🕛", "🍾"],
+      "poses": [
+        { "text": "Midnight toast", "emoji": "🥂", "category": "celebrate" },
+        { "text": "Countdown shock", "emoji": "😱", "category": "shocked" },
+        { "text": "New year hug", "emoji": "🤗", "category": "hug" },
+        { "text": "Resolution prayers", "emoji": "🙏", "category": "praying" },
+        { "text": "Last year's mistakes", "emoji": "🤦", "category": "facepalm" },
+        { "text": "Fresh start energy", "emoji": "😎", "category": "cool" },
+        { "text": "Point at the fireworks", "emoji": "🎆", "category": "pointing" }
+      ]
+    },
+    {
+      "id": "y2k", "name": "Y2K", "paletteId": "lavender", "frameId": "doodle",
+      "header": "Y2K FOREVER", "footer": "totally iconic",
+      "stickers": ["💿", "📟", "🦋", "✨", "💖", "📼"],
+      "poses": [
+        { "text": "Peace sign and tongue", "emoji": "😛", "category": "tongue" },
+        { "text": "Flip phone side-eye", "emoji": "📱", "category": "side-eye" },
+        { "text": "Butterfly clips on", "emoji": "🦋", "category": "cool" },
+        { "text": "Point and pout", "emoji": "👉", "category": "pointing" },
+        { "text": "Dial-up shock", "emoji": "📟", "category": "shocked" },
+        { "text": "LOL in all caps", "emoji": "😂", "category": "laughing" },
+        { "text": "Thinking emoji face", "emoji": "🤔", "category": "thinking" }
+      ]
+    },
+    {
+      "id": "seventies", "name": "Groovy 70s", "paletteId": "golden", "frameId": "arch",
+      "header": "GROOVY BABY", "footer": "peace and love",
+      "stickers": ["🌼", "🕺", "🪩", "🌈", "☮️", "🎸"],
+      "poses": [
+        { "text": "Disco cool", "emoji": "🕺", "category": "cool" },
+        { "text": "Saturday night point", "emoji": "👉", "category": "pointing" },
+        { "text": "Dance floor cheers", "emoji": "🪩", "category": "celebrate" },
+        { "text": "Far-out laugh", "emoji": "😆", "category": "laughing" },
+        { "text": "Peace and love hug", "emoji": "☮️", "category": "hug" },
+        { "text": "Shag carpet shock", "emoji": "😲", "category": "shocked" },
+        { "text": "Deep groovy thoughts", "emoji": "🌈", "category": "thinking" }
+      ]
+    },
+    {
+      "id": "nightout", "name": "Night Out", "paletteId": "dusk", "frameId": "neon",
+      "header": "NIGHT OUT", "footer": "no sleep tonight",
+      "stickers": ["🍸", "💃", "🪩", "✨", "🌙", "🔥"],
+      "poses": [
+        { "text": "Main character walk", "emoji": "😎", "category": "cool" },
+        { "text": "Cheers to us", "emoji": "🍸", "category": "celebrate" },
+        { "text": "Point at the DJ", "emoji": "👉", "category": "pointing" },
+        { "text": "Spilled the tea", "emoji": "😱", "category": "shocked" },
+        { "text": "Side-eye the ex", "emoji": "👀", "category": "side-eye" },
+        { "text": "Cackling at nothing", "emoji": "😂", "category": "laughing" },
+        { "text": "Tongue out selfie", "emoji": "😛", "category": "tongue" }
+      ]
+    },
+    {
+      "id": "sleepover", "name": "Sleepover", "paletteId": "candy", "frameId": "oval",
+      "header": "SLEEPOVER CLUB", "footer": "lights out at 3am",
+      "stickers": ["🍿", "🛏️", "🧸", "🌙", "🍕", "🎮"],
+      "poses": [
+        { "text": "Heard a noise", "emoji": "😨", "category": "panic" },
+        { "text": "Pillow fight laugh", "emoji": "😂", "category": "laughing" },
+        { "text": "Blanket burrito hug", "emoji": "🤗", "category": "hug" },
+        { "text": "Please, one more movie", "emoji": "🙏", "category": "praying" },
+        { "text": "Plot twist!", "emoji": "😱", "category": "shocked" },
+        { "text": "Who ate the last slice?", "emoji": "🍕", "category": "side-eye" },
+        { "text": "Ghost story face", "emoji": "👻", "category": "crying" }
+      ]
+    },
+    {
+      "id": "gameday", "name": "Game Day", "paletteId": "pitch", "frameId": "comic",
+      "header": "GAME DAY", "footer": "home team forever",
+      "stickers": ["🏆", "⚽", "🏀", "📣", "🔥", "🥇"],
+      "poses": [
+        { "text": "We scored!", "emoji": "🥳", "category": "celebrate" },
+        { "text": "Missed the shot", "emoji": "🙀", "category": "panic" },
+        { "text": "Point at the MVP", "emoji": "👉", "category": "pointing" },
+        { "text": "The ref robbed us", "emoji": "😭", "category": "crying" },
+        { "text": "Last-second shock", "emoji": "😱", "category": "shocked" },
+        { "text": "Pray for overtime", "emoji": "🙏", "category": "praying" },
+        { "text": "Victory kick", "emoji": "🥋", "category": "karate" }
+      ]
+    }
+  ],
+  "defaultStickers": ["🕶️", "👑", "🎉", "💥", "❤️", "⭐", "🔥", "😂", "💬", "🎈", "🧢", "✨"]
+}

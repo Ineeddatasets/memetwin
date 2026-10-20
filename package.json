@@ -1,0 +1,37 @@
+{
+  "name": "memetwin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:https": "vite --mode https",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "check-memes": "node server/check-memes.js",
+    "postinstall": "node scripts/setup-vision.js",
+    "icons": "node scripts/make-icons.mjs",
+    "approve": "node scripts/approve-testimonial.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource/anton": "^5.3.0",
+    "@mediapipe/tasks-vision": "^1.1.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "express": "^4.22.3",
+    "gifenc": "^1.0.3",
+    "gifuct-js": "^2.1.2",
+    "motion": "^12.43.0",
+    "mp4-muxer": "^5.2.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-basic-ssl": "^1.2.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "sharp": "^0.35.5",
+    "vite": "^6.4.4",
+    "vite-plugin-pwa": "^1.3.0"
+  }
+}

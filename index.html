@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply the saved theme (or the device setting) before first paint. Kept in sync by src/lib/theme.js.
+      (function () {
+        var pref = null;
+        try { pref = localStorage.getItem('memetwin:theme'); } catch (e) {}
+        var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', dark ? '#12151c' : '#f7f8fa');
+      })();
+    </script>
+    <meta name="description" content="MemeTwin: a free photobooth for 1 to 7 friends, with a famous meme twin beside every shot." />
+    <title>MemeTwin: photobooth with meme twins</title>
+    <!-- Link previews (Messenger, Facebook, iMessage, X, Discord). The server swaps __SITE_URL__ for the real address. -->
+    <link rel="canonical" href="__SITE_URL__/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MemeTwin" />
+    <meta property="og:title" content="MemeTwin: strike a pose, meet your meme twin" />
+    <meta property="og:description" content="A free photobooth for 1 to 7 friends. Recreate famous memes, get a match score, and print a strip. No account, nothing uploaded." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="MemeTwin photo strip with glossy emoji stickers" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MemeTwin: strike a pose, meet your meme twin" />
+    <meta name="twitter:description" content="A free photobooth for 1 to 7 friends. Recreate famous memes and print a strip." />
+    <meta name="twitter:image" content="__SITE_URL__/og-image.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <!-- Installed app (Add to Home Screen) -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MemeTwin" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="application-name" content="MemeTwin" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

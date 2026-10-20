@@ -1,0 +1,4 @@
+{
+  "_readme": "Real comments people agreed to show publicly, approved by hand. Add one with `npm run approve -- <code>` (the code is in each feedback email). The landing page section stays hidden until there are at least 3. Never add made-up comments.",
+  "items": []
+}
