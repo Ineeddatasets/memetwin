@@ -1,8 +1,8 @@
 // Sticker picker shared by Customize (the strip) and the Meme Maker:
 // Faces (glossy 3D emoticons), Fun (drawn meme gear), Words & bubbles (editable text), Emoji, Upload (your own PNG/photo/GIF), GIFs.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { UploadSimple } from '@phosphor-icons/react';
+import { ArrowClockwise, ArrowsOutSimple, UploadSimple } from '@phosphor-icons/react';
 import { useStore } from '../state/store.jsx';
 import { MemeImg, Notice, Segmented } from './ui.jsx';
 import GifBrowser from './GifBrowser.jsx';
@@ -170,6 +170,60 @@ export function StickerTextEditor({ sticker, onChange }) {
       )}
     </div>
   );
+}
+
+/**
+ * Handles on the selected sticker: drag the round one below to rotate (snaps to straight near 0/90/180),
+ * drag the corner one to resize. They sit inside the sticker, so they turn with it.
+ */
+export function StickerHandles({ sticker, min, max, onChange }) {
+  const frame = useRef(0);
+  const send = (patch) => {
+    cancelAnimationFrame(frame.current);
+    frame.current = requestAnimationFrame(() => onChange(patch));
+  };
+  const start = (kind) => (e) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const handle = e.currentTarget;
+    const r = handle.closest('[data-sticker]').getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const dist0 = Math.hypot(e.clientX - cx, e.clientY - cy) || 1;
+    const size0 = sticker.size;
+    try { handle.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    const move = (ev) => {
+      if (kind === 'rotate') {
+        // The handle sits straight below the center, so pointing down means 0 degrees.
+        let deg = (Math.atan2(ev.clientY - cy, ev.clientX - cx) * 180) / Math.PI - 90;
+        deg = ((deg + 540) % 360) - 180;
+        for (const snap of [-180, -90, 0, 90, 180]) if (Math.abs(deg - snap) < 5) deg = snap;
+        send({ rot: Math.round(deg === -180 ? 180 : deg) });
+      } else {
+        const k = Math.hypot(ev.clientX - cx, ev.clientY - cy) / dist0;
+        const size = Math.min(max, Math.max(min, size0 * k));
+        send({ size: max <= 1 ? Math.round(size * 1000) / 1000 : Math.round(size) });
+      }
+    };
+    const up = () => { handle.removeEventListener('pointermove', move); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up); };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+    handle.addEventListener('pointercancel', up);
+  };
+  return (
+    <>
+      <span className="sticker-handle is-rotate" onPointerDown={start('rotate')} aria-hidden="true" title="Drag to rotate"><ArrowClockwise weight="bold" /></span>
+      <span className="sticker-handle is-resize" onPointerDown={start('resize')} aria-hidden="true" title="Drag to resize"><ArrowsOutSimple weight="bold" /></span>
+    </>
+  );
+}
+
+/** Keyboard rotation for a focused sticker: [ and ] turn it 5 degrees (15 with Shift). */
+export function rotateKey(e, sticker, onChange) {
+  if (e.key !== '[' && e.key !== ']') return false;
+  e.preventDefault();
+  const step = (e.shiftKey ? 15 : 5) * (e.key === ']' ? 1 : -1);
+  onChange({ rot: ((((sticker.rot || 0) + step) + 540) % 360) - 180 });
+  return true;
 }
 
 /** What a sticker looks like in a DOM preview (drawn ones use the same art as the export). */

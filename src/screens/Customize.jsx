@@ -57,6 +57,8 @@ export default function Customize() {
               selectedSticker={selected}
               onSelectSticker={setSelected}
               onMoveSticker={(id, pos) => actions.updateSticker(id, pos)}
+              onChangeSticker={(id, patch) => actions.updateSticker(id, patch)}
+              stickerSizeRange={[Math.round(30 * L.k), Math.round(480 * L.k)]}
             />
           </div>
         </Item>
@@ -102,8 +104,8 @@ export default function Customize() {
                     <input type="range" min={Math.round(30 * L.k)} max={Math.round(480 * L.k)} value={sel.size} onChange={(e) => actions.updateSticker(sel.id, { size: Number(e.target.value) })} />
                   </label>
                   <label className="field">
-                    <span className="label">Tilt</span>
-                    <input type="range" min="-45" max="45" value={sel.rot} onChange={(e) => actions.updateSticker(sel.id, { rot: Number(e.target.value) })} />
+                    <span className="label">Rotate</span>
+                    <input type="range" min="-180" max="180" value={sel.rot || 0} onChange={(e) => actions.updateSticker(sel.id, { rot: Number(e.target.value) })} />
                   </label>
                   <Button variant="secondary" size="sm" icon={<Trash />} onClick={() => { actions.removeSticker(sel.id); setSelected(null); }}>Remove sticker</Button>
                 </motion.div>

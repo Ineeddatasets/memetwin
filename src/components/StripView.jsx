@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { FILTERS, todayLabel } from '../config.js';
 import { APERTURE_PATH, IMAGE_STICKER_SCALE, STRIP, boothColors, boothFooterMetrics, boothMeta, paletteById, sprocketHoles, stripSubtitle } from '../lib/strip.js';
 import FilterLayers from './FilterLayers.jsx';
-import { StickerImage } from './StickerPanel.jsx';
+import { StickerHandles, StickerImage, rotateKey } from './StickerPanel.jsx';
 import { frameInset, innerRect, photoRadius, tiltFor } from '../lib/frames.js';
 import { duration, easing } from '../motion/tokens.js';
 import { MemeImg } from './ui.jsx';
@@ -23,7 +23,7 @@ const crossfade = `background-color ${duration.screen}s ease, color ${duration.s
 
 export default function StripView({
   shots = [], memes = [], paletteId, customBg, frameId, filterId, header, footer, dateStamp, mode,
-  captions = [], stickers = [], selectedSticker = null, onSelectSticker, onMoveSticker,
+  captions = [], stickers = [], selectedSticker = null, onSelectSticker, onMoveSticker, onChangeSticker, stickerSizeRange,
   placeholderPhoto, className = '', children, layout = STRIP,
 }) {
   const L = layout;
@@ -107,7 +107,7 @@ export default function StripView({
 
       {stickers.map((st) => (
         <Sticker key={st.id} sticker={st} rootRef={rootRef} L={L} selected={selectedSticker === st.id}
-          onSelect={onSelectSticker} onMove={onMoveSticker} />
+          onSelect={onSelectSticker} onMove={onMoveSticker} onChange={onChangeSticker} sizeRange={stickerSizeRange} />
       ))}
 
       {children}
@@ -140,7 +140,7 @@ function BoothFooter({ L, pal, header, footer, dateStamp }) {
 }
 
 // Emoji sticker positioned in strip units; draggable when onMove is provided.
-function Sticker({ sticker, rootRef, L, selected, onSelect, onMove }) {
+function Sticker({ sticker, rootRef, L, selected, onSelect, onMove, onChange, sizeRange }) {
   const { W, H } = L;
   const { px, py, fs } = units(L);
   const editable = !!onMove;
@@ -178,6 +178,7 @@ function Sticker({ sticker, rootRef, L, selected, onSelect, onMove }) {
         ...(sticker.url || sticker.art || sticker.style ? { width: fs(sticker.size * IMAGE_STICKER_SCALE) } : { fontSize: fs(sticker.size) }),
         transform: `translate(-50%, -50%) rotate(${sticker.rot || 0}deg)`,
       }}
+      data-sticker=""
       onPointerDown={down}
       onPointerMove={move}
       onPointerUp={up}
@@ -187,12 +188,16 @@ function Sticker({ sticker, rootRef, L, selected, onSelect, onMove }) {
       tabIndex={editable ? 0 : undefined}
       onKeyDown={(e) => {
         if (!editable) return;
+        if (onChange && rotateKey(e, sticker, (patch) => onChange(sticker.id, patch))) return;
         const step = e.shiftKey ? 40 : 10;
         const d = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[e.key];
         if (d) { e.preventDefault(); onMove(sticker.id, { x: sticker.x + d[0], y: sticker.y + d[1] }); }
       }}
     >
       <StickerImage sticker={sticker} />
+      {editable && selected && onChange && sizeRange && (
+        <StickerHandles sticker={sticker} min={sizeRange[0]} max={sizeRange[1]} onChange={(patch) => onChange(sticker.id, patch)} />
+      )}
     </span>
   );
 }

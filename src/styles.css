@@ -2040,3 +2040,21 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *
 
 /* Shown for a moment while a screen's code downloads (only on slow connections). */
 .stage-loading { min-height: 60dvh; }
+
+/* Rotate + resize handles on the selected sticker */
+.sticker-handle {
+  position: absolute; z-index: 2; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%; font-size: 15px; line-height: 1;
+  background: #fff; color: var(--accent); border: 2px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(27, 33, 48, 0.25); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+}
+.sticker-handle:active { cursor: grabbing; }
+.sticker-handle.is-rotate { left: 50%; bottom: -42px; margin-left: -14px; }
+.sticker-handle.is-rotate::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 2px; height: 12px; margin-left: -1px; background: var(--accent); }
+.sticker-handle.is-resize { right: -16px; top: -16px; cursor: nesw-resize; }
+/* Bigger targets for fingers */
+@media (pointer: coarse) {
+  .sticker-handle { width: 36px; height: 36px; font-size: 18px; }
+  .sticker-handle.is-rotate { margin-left: -18px; bottom: -50px; }
+  .sticker-handle.is-resize { right: -20px; top: -20px; }
+}

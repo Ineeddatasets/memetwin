@@ -7,7 +7,7 @@ import { useStore } from '../state/store.jsx';
 import { Button, Chip, Item, MemeImg, Notice, Screen, Segmented, Shimmer, useSuccessFlash } from '../components/ui.jsx';
 import GifBrowser from '../components/GifBrowser.jsx';
 import { FilterPicker } from '../components/StylePickers.jsx';
-import StickerPanel, { StickerImage, StickerTextEditor } from '../components/StickerPanel.jsx';
+import StickerPanel, { StickerHandles, StickerImage, StickerTextEditor, rotateKey } from '../components/StickerPanel.jsx';
 import { MAKER_STICKER_SCALE, MEME_SHAPES, TEXT_STYLES, drawMeme, exportMeme, loadSource, memeLayout } from '../lib/memeMaker.js';
 import { memeSrc, searchMemes } from '../lib/memes.js';
 import { toMeme } from '../lib/gifs.js';
@@ -195,11 +195,11 @@ export default function Maker() {
                   <StickerTextEditor sticker={sel} onChange={(patch) => updateSticker(sel.id, patch)} />
                   <label className="field"><span className="label">Size</span>
                     <input type="range" min="0.04" max="0.7" step="0.01" value={sel.size} onChange={(e) => updateSticker(sel.id, { size: Number(e.target.value) })} /></label>
-                  <label className="field"><span className="label">Tilt</span>
-                    <input type="range" min="-45" max="45" value={sel.rot} onChange={(e) => updateSticker(sel.id, { rot: Number(e.target.value) })} /></label>
+                  <label className="field"><span className="label">Rotate</span>
+                    <input type="range" min="-180" max="180" value={sel.rot || 0} onChange={(e) => updateSticker(sel.id, { rot: Number(e.target.value) })} /></label>
                   <Button variant="secondary" size="sm" icon={<Trash />} onClick={() => { setStickers((l) => l.filter((x) => x.id !== sel.id)); setSelected(null); }}>Remove sticker</Button>
                 </motion.div>
-              ) : stickers.length > 0 && <p key="hint" className="field-hint">Drag stickers on the meme. Tap one to resize or tilt it.</p>}
+              ) : stickers.length > 0 && <p key="hint" className="field-hint">Drag stickers on the meme. Tap one, then use its handles to rotate or resize it.</p>}
             </AnimatePresence>
             <span className="label">Filter</span>
             <FilterPicker value={filterId} onChange={setFilterId} sampleSrc={spec?.thumb || (spec?.item && !/\.(mp4|webm)|^blob:/i.test(spec.item.url) ? memeSrc(spec.item.url) : undefined)} />
@@ -272,14 +272,16 @@ function MemeCanvas({ src, L, filterId, stickers, selected, onSelect, onMove }) 
     <div ref={boxRef} className="meme-canvas" style={{ aspectRatio: `${L.W} / ${L.H}`, '--meme-ar': L.W / L.H }} onPointerDown={() => onSelect(null)}>
       <canvas ref={canvasRef} aria-label="Meme preview" />
       {stickers.map((s) => (
-        <span key={s.id} className={`maker-sticker ${selected === s.id ? 'is-selected' : ''}`} onPointerDown={down(s)}
+        <span key={s.id} data-sticker="" className={`maker-sticker ${selected === s.id ? 'is-selected' : ''}`} onPointerDown={down(s)}
           role="button" tabIndex={0} aria-label={`Sticker ${s.emoji || s.text || s.art || 'image'}. Drag to move.`}
           onKeyDown={(e) => {
+            if (rotateKey(e, s, (patch) => onMove(s.id, patch))) return;
             const d = { ArrowLeft: [-0.02, 0], ArrowRight: [0.02, 0], ArrowUp: [0, -0.02], ArrowDown: [0, 0.02] }[e.key];
             if (d) { e.preventDefault(); onMove(s.id, { x: s.x + d[0], y: s.y + d[1] }); }
           }}
           style={{ left: `${s.x * 100}%`, top: `${s.y * 100}%`, ...(s.emoji ? { fontSize: s.size * boxW } : { width: s.size * boxW * MAKER_STICKER_SCALE }), transform: `translate(-50%, -50%) rotate(${s.rot}deg)` }}>
           <StickerImage sticker={s} />
+          {selected === s.id && <StickerHandles sticker={s} min={0.04} max={0.7} onChange={(patch) => onMove(s.id, patch)} />}
         </span>
       ))}
     </div>
