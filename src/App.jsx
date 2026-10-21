@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'motion/react';
-import { ArrowLeft, Images, Moon, SpeakerHigh, SpeakerSlash, Sun } from '@phosphor-icons/react';
+import { ArrowLeft, Images, Moon, SpeakerHigh, SpeakerSlash, Sticker, Sun } from '@phosphor-icons/react';
 import { useStore } from './state/store.jsx';
 import { setMuted } from './lib/sound.js';
 import { applyTheme, onSystemThemeChange, resolveTheme, saveThemePref } from './lib/theme.js';
@@ -167,6 +167,9 @@ export default function App() {
 
             <div className="topbar-right">
               {!kiosk && <InstallButton />}
+              {!kiosk && state.screen !== 'maker' && (
+                <IconButton label="Meme Maker" className={`maker-btn ${sitePage ? 'on-site' : ''}`} onClick={() => { actions.go('maker', 1); window.scrollTo({ top: 0 }); }}><Sticker /></IconButton>
+              )}
               {sitePage && !kiosk && state.screen !== 'gallery' && (
                 <IconButton label="Your gallery" className="gallery-btn" onClick={() => actions.go('gallery', 1)}><Images /></IconButton>
               )}

@@ -140,6 +140,16 @@ export function SiteNav() {
                   {s.label}
                 </motion.button>
               ))}
+              <motion.button
+                type="button"
+                className={`mobile-link ${state.screen === 'maker' ? 'is-active' : ''}`}
+                onClick={() => { setOpen(false); actions.go('maker', 1); window.scrollTo({ top: 0 }); }}
+                initial={{ opacity: 0, x: -10 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ ...spring.soft, delay: SECTIONS.length * 0.04 }}
+              >
+                Meme Maker
+              </motion.button>
             </nav>
             <Button size="lg" onClick={() => { setOpen(false); actions.startBooth(); }} disabled={!ready}>Start photobooth <ArrowRight /></Button>
           </motion.div>

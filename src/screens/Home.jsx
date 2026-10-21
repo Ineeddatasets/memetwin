@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { motion, useAnimate, useReducedMotion } from 'motion/react';
-import { ArrowDown, ArrowRight, ArrowsClockwise, Fire } from '@phosphor-icons/react';
+import { ArrowDown, ArrowRight, ArrowsClockwise, CaretRight, Fire } from '@phosphor-icons/react';
 import { isMemeLed, useStore } from '../state/store.jsx';
 import Kiosk from './Kiosk.jsx';
 import { readStreak } from '../lib/daily.js';
@@ -12,6 +12,7 @@ import { Testimonials } from '../components/Feedback.jsx';
 import { About, Events, Faq, Features, FinalCta, HowItWorks, Preview } from '../components/landing/Sections.jsx';
 import { SITE, scrollToSection } from '../site.js';
 import { layoutFor } from '../lib/strip.js';
+import { stickerPreviewUrl } from '../lib/stickers.js';
 import { duration, easing, spring, stagger, timing } from '../motion/tokens.js';
 
 const HEADLINE = ['Strike', 'a', 'pose.', 'Meet', 'your'];
@@ -136,7 +137,8 @@ function Landing() {
                 Start photobooth <ArrowRight weight="bold" />
               </Button>
             </div>
-            <p className="booth-note">Already have photos? Use them instead of the camera. <button type="button" className="link-btn" onClick={() => { actions.set({ openRemotePanel: true }); actions.startBooth(); }}>Join a friend far away</button> · <button type="button" className="link-btn" onClick={() => actions.go('maker', 1)}>Make your own meme</button></p>
+            <p className="booth-note">Already have photos? Use them instead of the camera. <button type="button" className="link-btn" onClick={() => { actions.set({ openRemotePanel: true }); actions.startBooth(); }}>Join a friend far away</button></p>
+            <MakerCard onOpen={() => actions.go('maker', 1)} />
           </div>
 
           <div className="today">
@@ -183,5 +185,22 @@ function Landing() {
       <FinalCta />
       <Testimonials />
     </Screen>
+  );
+}
+
+// The second way in: the Meme Maker, for memes and GIFs without shooting a strip.
+const MAKER_FACES = ['f-lol', 'f-cool', 'f-hearteyes'];
+function MakerCard({ onOpen }) {
+  return (
+    <motion.button type="button" className="maker-card" onClick={onOpen} whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} transition={spring.soft}>
+      <span className="maker-card-faces" aria-hidden="true">
+        {MAKER_FACES.map((id) => <img key={id} src={stickerPreviewUrl({ art: id }, 96)} alt="" draggable={false} />)}
+      </span>
+      <span className="maker-card-text">
+        <strong>Meme Maker</strong>
+        <span>Make your own meme or GIF with text, stickers and filters.</span>
+      </span>
+      <CaretRight className="maker-card-go" weight="bold" aria-hidden="true" />
+    </motion.button>
   );
 }

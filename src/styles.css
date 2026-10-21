@@ -2058,3 +2058,23 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *
   .sticker-handle.is-rotate { margin-left: -18px; bottom: -50px; }
   .sticker-handle.is-resize { right: -20px; top: -20px; }
 }
+
+/* Meme Maker card on the home page */
+.maker-card {
+  display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; text-align: left;
+  border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink);
+  box-shadow: 0 1px 2px rgba(27, 33, 48, 0.05); cursor: pointer;
+}
+@media (hover: hover) { .maker-card:hover { border-color: var(--accent); } }
+.maker-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.maker-card-faces { display: flex; flex: none; }
+.maker-card-faces img { width: 40px; height: 40px; object-fit: contain; }
+.maker-card-faces img + img { margin-left: -14px; }
+.maker-card-faces img:nth-child(2) { transform: translateY(-4px) rotate(-8deg); }
+.maker-card-faces img:nth-child(3) { transform: rotate(10deg); }
+.maker-card-text { display: grid; gap: 2px; min-width: 0; }
+.maker-card-text strong { font-size: 16px; }
+.maker-card-text span { font-size: 13px; color: var(--muted); }
+.maker-card-go { flex: none; margin-left: auto; color: var(--accent); font-size: 18px; }
+/* Phones: the site header is full (menu, gallery, theme, sound); the home page has the Meme Maker card. */
+@media (max-width: 520px) { .maker-btn.on-site { display: none; } }
