@@ -44,8 +44,6 @@ export const DEFAULT_TIMER = 5;
 
 // Photos are captured with this many pixels on their longest side, in the chosen shape.
 export const PHOTO_LONG_SIDE = 1280;
-// Real photobooths print un-mirrored; set true to save photos exactly as the mirrored preview.
-export const MIRROR_SAVED_PHOTOS = false;
 
 // Strip backgrounds. Solids use `bg`; gradients use `gradient` stops + `angle` (CSS degrees).
 // `ink` = text color on that background (computed automatically when omitted).

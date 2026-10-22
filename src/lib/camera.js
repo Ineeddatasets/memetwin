@@ -1,4 +1,4 @@
-import { MIRROR_SAVED_PHOTOS, BURST, photoDims } from '../config.js';
+import { BURST, photoDims } from '../config.js';
 
 export function cameraSupported() {
   return !!navigator.mediaDevices?.getUserMedia;
@@ -17,6 +17,7 @@ export function stopStream(stream) {
 }
 
 // Center-crop the current video frame to width:height and return a JPEG data URL.
+// mirrored: flip it left-to-right (selfies saved exactly as the mirrored preview shows them).
 export function captureFrame(video, { mirrored, width, height, quality = 0.9 } = {}) {
   const vw = video.videoWidth, vh = video.videoHeight;
   const target = width / height;
@@ -28,7 +29,7 @@ export function captureFrame(video, { mirrored, width, height, quality = 0.9 } =
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
-  if (mirrored && MIRROR_SAVED_PHOTOS) {
+  if (mirrored) {
     ctx.translate(width, 0);
     ctx.scale(-1, 1);
   }

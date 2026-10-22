@@ -137,6 +137,8 @@ export default function Setup() {
           <h3 className="label label-lg">Photos</h3>
           <ShotCountPicker />
           <TakesPicker />
+          <Toggle checked={state.mirrorSelfies} onChange={(v) => actions.set({ mirrorSelfies: v })} label="Save selfies as you see them"
+            hint="On: photos match the mirrored camera preview. Off: true orientation, so text on shirts and signs reads the right way." />
           <SizePicker />
         </Item>
 

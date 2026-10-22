@@ -112,7 +112,7 @@ export default function Camera() {
   const capture = (index, score = null) => {
     const video = videoRef.current;
     if (!video || !video.videoWidth) return null;
-    const src = capturePhoto(video, { mirrored: facing === 'user', shapeId: photoShape });
+    const src = capturePhoto(video, { mirrored: facing === 'user' && state.mirrorSelfies, shapeId: photoShape });
     if (!reduced) setFlashKey((k) => k + 1);
     sfx.shutter();
     buzz(35);
@@ -132,7 +132,7 @@ export default function Camera() {
     sfx.ready();
     const start = performance.now();
     for (let k = 0; k < total; k++) {
-      if (video?.videoWidth) frames.push(captureFrame(video, { mirrored: facing === 'user', ...dims, quality: 0.72 }));
+      if (video?.videoWidth) frames.push(captureFrame(video, { mirrored: facing === 'user' && state.mirrorSelfies, ...dims, quality: 0.72 }));
       setRecLeft(Math.ceil((total - k) / CLIP.fps));
       const wait = start + ((k + 1) * 1000) / CLIP.fps - performance.now();
       await sleep(Math.max(0, wait), run);
@@ -186,7 +186,7 @@ export default function Camera() {
     const video = videoRef.current;
     if (!video || !video.videoWidth) return;
     const b = burstRef.current;
-    b.frames.push(captureBurstFrame(video, { mirrored: facing === 'user', shapeId: photoShape }));
+    b.frames.push(captureBurstFrame(video, { mirrored: facing === 'user' && state.mirrorSelfies, shapeId: photoShape }));
     if (b.frames.length > BURST.frames * 2) b.frames.shift();
   };
   const startBurst = () => {
@@ -315,7 +315,7 @@ export default function Camera() {
       await countdown(timer, run);
       stopBurst();
       const video = videoRef.current;
-      const own = video?.videoWidth ? capturePhoto(video, { mirrored: facing === 'user', shapeId: photoShape }) : null;
+      const own = video?.videoWidth ? capturePhoto(video, { mirrored: facing === 'user' && state.mirrorSelfies, shapeId: photoShape }) : null;
       if (!reduced) setFlashKey((k) => k + 1);
       sfx.shutter();
       buzz(35);

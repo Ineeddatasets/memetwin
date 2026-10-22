@@ -121,6 +121,7 @@ const initialState = {
   packId: null,          // theme pack id (data/packs.json) or null
   designId: null,        // strip design (lib/designs.js) or null; changing color or frame by hand clears it
   surprise: false,       // hide each pose until "Get ready"
+  mirrorSelfies: true,   // save front-camera photos as the mirrored preview shows them (off = true orientation)
   refStyle: 'still',     // meme-first/battle: mimic still memes or animated GIFs
   roleCards: true,       // assign who plays who (2+ people)
   names: '',             // optional comma-separated names for role cards
