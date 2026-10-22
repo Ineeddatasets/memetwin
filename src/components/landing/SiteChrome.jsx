@@ -179,6 +179,7 @@ export function SiteFooter() {
           <button type="button" onClick={() => goTo('how')}>How it works</button>
           <button type="button" onClick={actions.startBooth}>Start photobooth</button>
           <button type="button" onClick={() => { actions.go('maker', 1); window.scrollTo({ top: 0 }); }}>Meme Maker</button>
+          <button type="button" onClick={() => actions.set({ shareOpen: true })}>Share MemeTwin (QR code)</button>
         </div>
 
         <div className="footer-col">

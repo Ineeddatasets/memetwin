@@ -138,6 +138,7 @@ const initialState = {
   remote: null,           // remote friends mode: { code, role: 'host'|'guest', selfId, name, peers: [{ id, name, role, online }], status }
   joinCode: readJoinCode(), // code from an invite link, shown in the remote panel
   feedbackOpen: null,     // where the "Send feedback" dialog was opened from, or null when closed
+  shareOpen: false,       // the "Share MemeTwin" QR dialog
   themePref: readThemePref(), // 'system' | 'light' | 'dark'
   header: 'MEMETWIN',
   footer: 'the whole crew',

@@ -10,6 +10,7 @@ import { IconButton } from './components/ui.jsx';
 import { Logo, SiteFooter, SiteNav } from './components/landing/SiteChrome.jsx';
 import { AppUpdates, InstallButton, RestoredToast } from './components/AppInstall.jsx';
 import { FeedbackDialog } from './components/Feedback.jsx';
+import { ShareDialog } from './components/ShareApp.jsx';
 import Home from './screens/Home.jsx';
 
 // Only the landing page ships in the first download. Every other screen is its own chunk,
@@ -199,6 +200,7 @@ export default function App() {
       <AppUpdates />
       <RestoredToast />
       <FeedbackDialog />
+      <ShareDialog />
     </MotionConfig>
   );
 }

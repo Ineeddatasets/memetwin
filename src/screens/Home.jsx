@@ -137,7 +137,7 @@ function Landing() {
                 Start photobooth <ArrowRight weight="bold" />
               </Button>
             </div>
-            <p className="booth-note">Already have photos? Use them instead of the camera. <button type="button" className="link-btn" onClick={() => { actions.set({ openRemotePanel: true }); actions.startBooth(); }}>Join a friend far away</button></p>
+            <p className="booth-note">Already have photos? Use them instead of the camera. <button type="button" className="link-btn" onClick={() => { actions.set({ openRemotePanel: true }); actions.startBooth(); }}>Join a friend far away</button> · <button type="button" className="link-btn" onClick={() => actions.set({ shareOpen: true })}>Share with a QR code</button></p>
             <MakerCard onOpen={() => actions.go('maker', 1)} />
           </div>
 

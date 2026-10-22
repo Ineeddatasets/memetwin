@@ -2078,3 +2078,17 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *
 .maker-card-go { flex: none; margin-left: auto; color: var(--accent); font-size: 18px; }
 /* Phones: the site header is full (menu, gallery, theme, sound); the home page has the Meme Maker card. */
 @media (max-width: 520px) { .maker-btn.on-site { display: none; } }
+
+/* Share MemeTwin (QR) */
+.share-sheet { display: grid; gap: 14px; }
+.share-qr { display: grid; place-items: center; padding: 14px; margin-inline: auto; border-radius: 20px; background: #fff; box-shadow: 0 0 0 1px var(--line), 0 8px 24px rgba(27, 33, 48, 0.1); }
+.qr-svg { display: block; max-width: 100%; height: auto; }
+.share-url { margin: 0; text-align: center; font-weight: 700; word-break: break-all; }
+.share-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.kiosk-qr {
+  position: absolute; left: 20px; bottom: 20px; display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px 10px 10px; border-radius: 18px; background: #fff; color: #1b2130;
+  font-size: 14px; font-weight: 700; line-height: 1.25; box-shadow: 0 8px 24px rgba(27, 33, 48, 0.15);
+}
+@media (max-width: 520px) { .kiosk-qr { display: none; } }
+.kiosk { position: relative; }

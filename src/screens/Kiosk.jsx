@@ -6,6 +6,7 @@ import { ArrowRight, SignOut } from '@phosphor-icons/react';
 import { useStore } from '../state/store.jsx';
 import { Button, MemeImg, Screen } from '../components/ui.jsx';
 import { MODE_COPY } from '../components/ModeSwitch.jsx';
+import { KioskQr } from '../components/ShareApp.jsx';
 import { spring } from '../motion/tokens.js';
 
 export default function Kiosk() {
@@ -61,6 +62,7 @@ export default function Kiosk() {
         </motion.div>
       </div>
 
+      <KioskQr />
       <HoldToExit onExit={exit} />
     </Screen>
   );
