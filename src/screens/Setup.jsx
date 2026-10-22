@@ -5,7 +5,7 @@ import { useStore } from '../state/store.jsx';
 import { Button, Chip, Item, PersonIcon, Screen, Segmented, Toggle } from '../components/ui.jsx';
 import StripView, { samplePhoto } from '../components/StripView.jsx';
 import ModeSwitch from '../components/ModeSwitch.jsx';
-import { FilterPicker, FramePicker, PackPicker, ShotCountPicker, SizePicker, StripColorPicker, TakesPicker } from '../components/StylePickers.jsx';
+import { DesignPicker, FilterPicker, FramePicker, PackPicker, ShotCountPicker, SizePicker, StripColorPicker, TakesPicker } from '../components/StylePickers.jsx';
 import { designLayout } from '../lib/strip.js';
 import RemotePanel from '../components/RemotePanel.jsx';
 import { FILTERS, GROUP_SIZES, groupTip } from '../config.js';
@@ -141,6 +141,9 @@ export default function Setup() {
         </Item>
 
         <Item className="card area-theme">
+          <h3 className="label">Strip design</h3>
+          <DesignPicker />
+
           <h3 className="label">Theme pack</h3>
           <PackPicker />
 
@@ -164,6 +167,7 @@ export default function Setup() {
               paletteId={paletteId}
               customBg={state.customBg}
               frameId={frameId}
+              designId={state.designId}
               filterId={filterId}
               header={state.header}
               footer={state.footer}

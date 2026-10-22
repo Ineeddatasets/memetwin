@@ -9,6 +9,7 @@ import { applyFilter } from './filters.js';
 import { drawStickerAt, isDrawnSticker } from './stickers.js';
 import { loadImage, loadMemeImage } from './images.js';
 import { decodeAnimated, isAnimated } from './anim.js';
+import { drawDesign } from './designs.js';
 
 const DISPLAY = '"Bricolage Grotesque Variable", system-ui, sans-serif';
 const BODY = '"Geist Variable", system-ui, sans-serif';
@@ -369,6 +370,7 @@ export function drawStrip(ctx, L, data, assets, override = null) {
 
   ctx.fillStyle = bgFill;
   ctx.fillRect(0, 0, L.W, L.H);
+  drawDesign(ctx, L, data.designId, 'back', pal);
   if (frameId === 'film') drawSprockets(ctx, L, pal.ink);
 
   // Header (photobooth mode puts the title in the footer band instead)
@@ -411,6 +413,7 @@ export function drawStrip(ctx, L, data, assets, override = null) {
     }
   });
 
+  drawDesign(ctx, L, data.designId, 'front', pal);
   drawStickers(ctx, stickers, designLayout(data), L, { ...assets.stickers, ...ov.stickers });
 
   if (L.booth) { drawBoothFooter(ctx, L, pal, header, footer, dateStamp); return; }
@@ -537,4 +540,56 @@ export async function renderStrip(data, format = 'design') {
 
 export function canvasToBlob(canvas, type = 'image/png') {
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Export failed'))), type));
+}
+
+// Picker thumbnail for a strip design: a 3-pair strip with soft sample "photos", drawn the same way as exports.
+const thumbs = new Map();
+export function designThumbUrl(design, width = 150) {
+  if (thumbs.has(design.id)) return thumbs.get(design.id);
+  const L = makeLayout({ W: 1200, ratio: 4 / 3, count: 3, memes: true });
+  const pal = resolvePalette(design.look.paletteId, design.look.customBg);
+  const frameId = design.look.frameId;
+  const s = width / L.W;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = Math.round(L.H * s);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(s, s);
+  const bgFill = canvasBackground(ctx, pal, L.W, L.H);
+  ctx.fillStyle = bgFill;
+  ctx.fillRect(0, 0, L.W, L.H);
+  drawDesign(ctx, L, design.id, 'back', pal);
+  if (frameId === 'film') drawSprockets(ctx, L, pal.ink);
+  ctx.fillStyle = pal.ink;
+  roundRect(ctx, L.W * 0.28, L.headerH * 0.32, L.W * 0.44, L.titleSize * 0.6, 24);
+  ctx.fill();
+  const mono = /bw|noir|sepia/.test(design.look.filterId || '');
+  L.cells.forEach((cell, i) => {
+    for (const kind of L.kinds) {
+      const rect = cell[kind];
+      const tilt = tiltFor(frameId, i, kind);
+      ctx.save();
+      if (tilt) { ctx.translate(rect.x + rect.w / 2, rect.y + rect.h / 2); ctx.rotate((tilt * Math.PI) / 180); ctx.translate(-(rect.x + rect.w / 2), -(rect.y + rect.h / 2)); }
+      drawFrameBack(ctx, rect, frameId, pal, bgFill);
+      const inner = innerRect(rect, frameId);
+      ctx.save();
+      photoPath(ctx, inner, frameId);
+      ctx.clip();
+      const g = ctx.createLinearGradient(0, inner.y, 0, inner.y + inner.h);
+      const tones = mono ? ['#d8d8d8', '#7a7a7a'] : kind === 'photo' ? ['#bfe0f2', '#9bcf8f'] : ['#ffd3b0', '#f08a6b'];
+      g.addColorStop(0, tones[0]); g.addColorStop(1, tones[1]);
+      ctx.fillStyle = g;
+      ctx.fillRect(inner.x, inner.y, inner.w, inner.h);
+      ctx.fillStyle = mono ? '#555' : kind === 'photo' ? '#e9785f' : '#7a3b2e';
+      ctx.beginPath(); ctx.arc(inner.x + inner.w / 2, inner.y + inner.h * 0.48, inner.h * 0.16, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(inner.x + inner.w * 0.34, inner.y + inner.h * 0.66, inner.w * 0.32, inner.h * 0.5, inner.h * 0.15); ctx.fill();
+      ctx.restore();
+      drawFrameFront(ctx, rect, inner, frameId, pal, i);
+      ctx.restore();
+    }
+  });
+  drawDesign(ctx, L, design.id, 'front', pal);
+  const url = canvas.toDataURL('image/png');
+  thumbs.set(design.id, url);
+  return url;
 }

@@ -2092,3 +2092,16 @@ html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *
 }
 @media (max-width: 520px) { .kiosk-qr { display: none; } }
 .kiosk { position: relative; }
+
+/* Strip designs */
+.strip-design { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+.design-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.design-tile {
+  display: grid; gap: 6px; justify-items: center; padding: 8px 6px 8px; border: 2px solid transparent; border-radius: 14px;
+  background: var(--surface-2); color: var(--ink); cursor: pointer;
+}
+.design-tile img { width: 100%; max-width: 76px; height: 108px; object-fit: cover; object-position: top; border-radius: 6px; box-shadow: 0 2px 8px rgba(27, 33, 48, 0.18); }
+.design-tile.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+.design-tile:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.design-name { font-size: 12px; font-weight: 700; text-align: center; line-height: 1.2; }
+@media (hover: hover) { .design-tile:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); } }

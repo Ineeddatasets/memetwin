@@ -10,7 +10,7 @@ const SESSION_TTL_MS = 24 * 3600 * 1000;
 
 // ── Settings ──────────────────────────────────────────────
 export const SETTING_KEYS = [
-  'groupSize', 'paletteId', 'customBg', 'frameId', 'filterId', 'timer', 'mode', 'packId', 'surprise', 'refStyle',
+  'groupSize', 'paletteId', 'customBg', 'frameId', 'designId', 'filterId', 'timer', 'mode', 'packId', 'surprise', 'refStyle',
   'roleCards', 'names', 'teams', 'shotCount', 'takesPerPose', 'photoShape', 'outputSize', 'customSize',
   'matchMode', 'matchGoal', 'videoRemakes',
 ];

@@ -12,6 +12,8 @@ import { clampCustom, designLayout, sizeById } from '../lib/strip.js';
 import { PACKS } from '../lib/packs.js';
 import { hexToRgb, isHex, resolvePalette, rgbToHex } from '../lib/colors.js';
 import { spring } from '../motion/tokens.js';
+import { DESIGNS } from '../lib/designs.js';
+import { designThumbUrl } from '../lib/strip.js';
 
 /* ── Theme packs ─────────────────────────────────────────── */
 export function PackPicker() {
@@ -37,6 +39,26 @@ function PackTile({ selected, onClick, name, emoji, css, ink }) {
       <span className="pack-emoji" aria-hidden="true">{emoji}</span>
       <span className="pack-name">{name}</span>
     </motion.button>
+  );
+}
+
+/* ── Strip designs ───────────────────────────────────────── */
+export function DesignPicker() {
+  const { state, actions } = useStore();
+  return (
+    <div className="design-grid" role="radiogroup" aria-label="Strip design">
+      {DESIGNS.map((d) => {
+        const active = state.designId === d.id;
+        return (
+          <motion.button key={d.id} type="button" role="radio" aria-checked={active} title={d.desc}
+            className={`design-tile ${active ? 'is-selected' : ''}`} onClick={() => actions.setDesign(active ? null : d.id)}
+            whileTap={{ scale: 0.95 }} transition={spring.bouncy}>
+            <img src={designThumbUrl(d)} alt="" draggable={false} />
+            <span className="design-name">{d.name}</span>
+          </motion.button>
+        );
+      })}
+    </div>
   );
 }
 

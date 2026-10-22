@@ -1,7 +1,7 @@
 // Live DOM version of the strip. Uses the exact layout from lib/strip.js (in % / cqw units)
 // so previews match the exported PNG. Colour, filter, and stamp changes animate.
 // `layout` comes from layoutFor()/designLayout(); it defaults to the classic 4-photo strip.
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FILTERS, todayLabel } from '../config.js';
 import { APERTURE_PATH, IMAGE_STICKER_SCALE, STRIP, boothColors, boothFooterMetrics, boothMeta, paletteById, sprocketHoles, stripSubtitle } from '../lib/strip.js';
@@ -10,6 +10,7 @@ import { StickerHandles, StickerImage, rotateKey } from './StickerPanel.jsx';
 import { frameInset, innerRect, photoRadius, tiltFor } from '../lib/frames.js';
 import { duration, easing } from '../motion/tokens.js';
 import { MemeImg } from './ui.jsx';
+import { designLayerUrl } from '../lib/designs.js';
 
 // Unit helpers for a layout: strip px -> % of the strip box, or cqw for sizes.
 function units(L) {
@@ -22,7 +23,7 @@ function units(L) {
 const crossfade = `background-color ${duration.screen}s ease, color ${duration.screen}s ease`;
 
 export default function StripView({
-  shots = [], memes = [], paletteId, customBg, frameId, filterId, header, footer, dateStamp, mode,
+  shots = [], memes = [], paletteId, customBg, frameId, filterId, header, footer, dateStamp, mode, designId = null,
   captions = [], stickers = [], selectedSticker = null, onSelectSticker, onMoveSticker, onChangeSticker, stickerSizeRange,
   placeholderPhoto, className = '', children, layout = STRIP,
 }) {
@@ -41,6 +42,7 @@ export default function StripView({
       className={`strip strip-${frameId} ${className}`}
       style={{ aspectRatio: `${W} / ${H}`, '--strip-ar': W / H, background: pal.css, color: pal.ink, transition: crossfade, '--ink': pal.ink, '--neon': pal.neon, '--strip-bg': pal.bg }}
     >
+      {designId && <DesignLayer L={L} designId={designId} layer="back" pal={pal} />}
       {frameId === 'film' && <Sprockets color={pal.ink} L={L} />}
 
       {!L.booth && <div className="strip-header" style={{ height: py(L.headerH), left: px(L.rail), right: px(L.rail) }}>
@@ -104,6 +106,8 @@ export default function StripView({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {designId && <DesignLayer L={L} designId={designId} layer="front" pal={pal} />}
 
       {stickers.map((st) => (
         <Sticker key={st.id} sticker={st} rootRef={rootRef} L={L} selected={selectedSticker === st.id}
@@ -200,6 +204,12 @@ function Sticker({ sticker, rootRef, L, selected, onSelect, onMove, onChange, si
       )}
     </span>
   );
+}
+
+// A design's decorations as an image over (or under) the cells: the exact drawing used for the PNG.
+function DesignLayer({ L, designId, layer, pal }) {
+  const url = useMemo(() => designLayerUrl(L, designId, layer, pal), [L, designId, layer, pal.bg, pal.ink]); // eslint-disable-line react-hooks/exhaustive-deps
+  return url ? <img className={`strip-design is-${layer}`} src={url} alt="" aria-hidden="true" draggable={false} /> : null;
 }
 
 function Sprockets({ color, L }) {

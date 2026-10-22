@@ -111,6 +111,7 @@ function Landing() {
                 paletteId={state.paletteId}
                 customBg={state.customBg}
                 frameId={state.frameId}
+                designId={state.designId}
                 filterId={state.filterId}
                 header={SITE.name.toUpperCase()}
                 mode={state.mode}

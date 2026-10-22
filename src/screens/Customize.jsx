@@ -4,7 +4,7 @@ import { Printer, Trash } from '@phosphor-icons/react';
 import { useStore } from '../state/store.jsx';
 import { Button, Chip, Item, Screen, Toggle } from '../components/ui.jsx';
 import StripView from '../components/StripView.jsx';
-import { FilterPicker, FramePicker, SizePicker, StripColorPicker } from '../components/StylePickers.jsx';
+import { DesignPicker, FilterPicker, FramePicker, SizePicker, StripColorPicker } from '../components/StylePickers.jsx';
 import { designLayout } from '../lib/strip.js';
 import StickerPanel, { StickerTextEditor } from '../components/StickerPanel.jsx';
 import { sfx } from '../lib/sound.js';
@@ -47,6 +47,7 @@ export default function Customize() {
               paletteId={state.paletteId}
               customBg={state.customBg}
               frameId={state.frameId}
+              designId={state.designId}
               filterId={state.filterId}
               header={state.header}
               footer={state.footer}
@@ -117,6 +118,12 @@ export default function Customize() {
 
           <Item className="card">
             <SizePicker />
+          </Item>
+
+          <Item className="card">
+            <h3 className="label">Strip designs</h3>
+            <p className="field-hint">Ready-made looks. Tap one, then change anything you like.</p>
+            <DesignPicker />
           </Item>
 
           <Item className="card">

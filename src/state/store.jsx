@@ -6,6 +6,7 @@ import { packById } from '../lib/packs.js';
 import { dailyChallenge } from '../lib/daily.js';
 import { isAnimated } from '../lib/anim.js';
 import { gifFor } from '../lib/gifs.js';
+import { designById } from '../lib/designs.js';
 import { readThemePref } from '../lib/theme.js';
 import { normalizeCode, onRemote, sendRemote } from '../lib/remote.js';
 import { SESSION_KEYS, SETTING_KEYS, clearSession, loadSession, readSettings, saveSession, saveSettings } from '../lib/persist.js';
@@ -118,6 +119,7 @@ const initialState = {
   timer: DEFAULT_TIMER,
   mode: 'classic',
   packId: null,          // theme pack id (data/packs.json) or null
+  designId: null,        // strip design (lib/designs.js) or null; changing color or frame by hand clears it
   surprise: false,       // hide each pose until "Get ready"
   refStyle: 'still',     // meme-first/battle: mimic still memes or animated GIFs
   roleCards: true,       // assign who plays who (2+ people)
@@ -156,6 +158,8 @@ function reducer(state, action) {
     }
     case 'set': {
       let next = { ...state, ...action.patch };
+      // A design is a look; picking a different color or frame by hand means it no longer applies.
+      if (!('designId' in action.patch) && ['paletteId', 'customBg', 'frameId'].some((k) => k in action.patch)) next.designId = null;
       if (action.patch.groupSize != null && action.patch.groupSize !== state.groupSize) next = refitGroup(next);
       if (['photoShape', 'outputSize', 'customSize'].some((k) => k in action.patch)) next = remapStickers(state, next);
       return next;
@@ -243,6 +247,7 @@ function reducer(state, action) {
       const next = {
         ...state,
         packId: action.packId,
+        designId: null,
         paletteId: pack?.paletteId || (state.packId ? 'cream' : state.paletteId),
         frameId: pack?.frameId || (state.packId ? 'film' : state.frameId),
       };
@@ -521,6 +526,10 @@ export function StoreProvider({ children }) {
     autoPickMemes: () => dispatch({ type: 'autoPickMemes' }),
     setMode: (mode) => dispatch({ type: 'setMode', mode }),
     setPack: (packId) => dispatch({ type: 'setPack', packId }),
+    setDesign: (id) => {
+      const d = designById(id);
+      dispatch({ type: 'set', patch: d ? { ...d.look, designId: d.id } : { designId: null } });
+    },
     setKiosk: (patch) => dispatch({ type: 'setKiosk', patch }),
     setRefStyle: (style) => dispatch(style === 'gif' ? { type: 'set', patch: { refStyle: 'gif' } } : { type: 'useStillMemesAndSet' }),
   }), []);
