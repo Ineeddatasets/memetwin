@@ -1,0 +1,18 @@
+# Render Blueprint: Render reads this when you create the service with "New > Blueprint".
+# Free web service: sleeps after 15 minutes without visitors (about a minute to wake up).
+services:
+  - type: web
+    name: memetwin
+    runtime: node
+    plan: free
+    # npm ci also runs postinstall, which downloads the face/pose models into public/mediapipe.
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    autoDeploy: true
+    envVars:
+      # Feedback emails (from web3forms.com). Render asks for the value when you create the service.
+      - key: WEB3FORMS_KEY
+        sync: false
+      # Later, with a custom domain, add SITE_URL (e.g. https://memetwin.app) in the dashboard for link
+      # previews and QR codes. Until then Render's own address (RENDER_EXTERNAL_URL) is used.
